@@ -1,0 +1,128 @@
+.navbar {
+  display: flex;
+  align-items: center;
+    font-family: 'Tajawal', sans-serif;
+  left: 0;
+  top: 0;
+  position: sticky; /* تخلي النافبار ثابتة */
+  width: 100%;
+  background-color: #1e1e1f;
+  box-shadow: 0 0 5px #6e6e6e3e;
+  justify-content: space-between;
+  z-index: 100;
+}
+
+.navbar .navbar-logo {
+  order: 1;
+  align-items: center;
+}
+.navbar .navbar-links {
+  display: flex;
+  align-items: center;
+  order: 2;
+  list-style: none;
+}
+.navbar-links li a {
+  position: relative;
+  color: var(--light-color);
+  margin-right: 20px;
+  font-size: 18px;
+  padding: 10px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer !important; /* لضمان شكل اليد دائمًا */
+  /* ======= إضافة 1 ======= */
+  user-select: none; /* منع تحديد النص عند الضغط أو السحب */
+}
+.navbar-links li a i {
+  margin-left: 10px;
+  cursor: pointer !important; /* نفس تأثير اليد على الأيقونات */
+  user-select: none; /* منع تحديد النص على الأيقونات */
+}
+.navbar-links li a:hover,
+.navbar-links li a:hover i {
+  color: var(--primary-color);
+}
+.navbar-links li a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 2px;
+  width: 100%;
+  background-color: var(--primary-color);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+.navbar-links li a:hover::after,
+.navbar-links li a:focus::after {
+  transform: scaleX(1);
+}
+.navbar-links li a.active,
+.navbar-links li a.active i {
+  color: var(--primary-color);
+}
+.navbar-links li a.active::after {
+  transform: scaleX(1);
+}
+.navbar-links li {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+.navbar-button {
+  order: 3;
+  text-align: center;
+  margin-inline: 20px;
+  list-style: none;
+  background-color: var(--primary-color);
+  padding: 10px;
+  border-radius: 5px;
+  color: var(--light-color);
+  transition: 0.3s;
+}
+.navbar-button:hover {
+  background-color: var(--secondary-color);
+}
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+    font-size: 35px;
+    align-items: center;
+    cursor: pointer;
+    padding: 10px;
+    color: var(--light-color);
+    background: none;
+    border: none;
+    z-index: 101;
+  }
+  .navbar-links {
+    display: none !important; /* مخفي افتراضياً في الجوال فقط */
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(30, 30, 31, 0.8);
+    padding: 10px 0;
+    z-index: 100;
+  }
+  .navbar-links.active {
+    display: flex !important; /* تظهر عند اضافة كلاس active */
+  }
+  .navbar-links li {
+    margin: 10px 0;
+  }
+  .navbar-button {
+    display: none; /* نخفي زر تسجيل الدخول */
+  }
+}
+
+
+
